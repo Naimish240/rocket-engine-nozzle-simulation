@@ -1,10 +1,12 @@
 """Run generated cases in the OpenFOAM Docker image, then clean them up."""
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
 OPENFOAM_BASHRC = "/usr/lib/openfoam/openfoam2112/etc/bashrc"
@@ -14,7 +16,17 @@ def docker_available() -> bool:
     return shutil.which("docker") is not None
 
 
-def run_case(case: Path, image: str, log=print, native: bool = False) -> float:
+def _cpu_args(case: Path, cpus=None):
+    """``--cpus`` for docker: the case's CPU share (from case.json unless given)."""
+    if cpus is None:
+        try:
+            cpus = json.loads((case / "case.json").read_text()).get("cpus_allotted")
+        except (OSError, ValueError):
+            cpus = None
+    return ["--cpus", str(cpus)] if cpus else []
+
+
+def run_case(case: Path, image: str, log=print, native: bool = False, cpus=None) -> float:
     """Run ``case/allrun.sh`` (in Docker unless ``native``); return wall time [s]."""
     case = case.resolve()
     t0 = time.time()
@@ -23,8 +35,8 @@ def run_case(case: Path, image: str, log=print, native: bool = False) -> float:
     else:
         if not docker_available():
             raise RuntimeError("docker not found; install Docker or pass --native with OpenFOAM sourced")
-        name = f"nozzleopt_{os.getpid()}_{int(time.time())}"
-        cmd = ["docker", "run", "--rm", "--name", name, "-u", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
+        name = f"nozzleopt_{os.getpid()}_{uuid.uuid4().hex[:8]}"
+        cmd = ["docker", "run", "--rm", "--name", name, *_cpu_args(case, cpus), "-u", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
                "-v", f"{case}:/case", "-w", "/case", "--entrypoint", "/bin/bash", image,
                "-c", f"source {OPENFOAM_BASHRC} >/dev/null 2>&1; ./allrun.sh"]
     log(f"    running {case.parent.name} ({'native' if native else image})")
@@ -81,16 +93,17 @@ class Session:
     the local shell (OpenFOAM must already be sourced).
     """
 
-    def __init__(self, case: Path, image: str, native: bool = False, log=print):
+    def __init__(self, case: Path, image: str, native: bool = False, log=print, cpus=None):
         self.case, self.image, self.native, self.log = case.resolve(), image, native, log
+        self.cpus = cpus
         self.name = None
 
     def __enter__(self):
         if not self.native:
             if not docker_available():
                 raise RuntimeError("docker not found; install Docker or pass --native")
-            self.name = f"nozzleopt_ramp_{os.getpid()}_{int(time.time())}"
-            subprocess.run(["docker", "run", "-d", "--rm", "--name", self.name,
+            self.name = f"nozzleopt_ramp_{os.getpid()}_{uuid.uuid4().hex[:8]}"
+            subprocess.run(["docker", "run", "-d", "--rm", "--name", self.name, *_cpu_args(self.case, self.cpus),
                             "-u", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
                             "-v", f"{self.case}:/case", "-w", "/case", "--entrypoint", "sleep",
                             self.image, "infinity"], check=True, capture_output=True)

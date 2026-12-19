@@ -1,0 +1,28 @@
+[
+  {
+    "id": "aerospike_e5_tf0.2",
+    "topology": "aerospike",
+    "score_1d": 248.2855256349688,
+    "isp_avg_1d": 248.2855256349688,
+    "cfd_runs": 1,
+    "cfd_over_1d_isp": 0.934403638461774,
+    "isp_avg_corrected": 231.99889853070889,
+    "cfd": [
+      {
+        "case": "aerospike_e5_tf0.2__t0s",
+        "design_id": "aerospike_e5_tf0.2",
+        "topology": "aerospike",
+        "ambient_Pa": 101325.0,
+        "thrust_N": 235004.24467176103,
+        "mdot_kg_s": 117.62502541641508,
+        "isp_cfd_s": 203.7301480378547,
+        "isp_1d_s": 218.03227176345075,
+        "isp_ratio_cfd_1d": 0.934403638461774,
+        "thrust_unsteadiness": 0.00324585946346015,
+        "sim_time_s": 0.0071574089,
+        "outlet_mdot_kg_s": 0.0005943982816797607,
+        "wall_time_s": 547.6187252998352
+      }
+    ]
+  }
+]

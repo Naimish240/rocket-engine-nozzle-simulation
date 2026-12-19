@@ -1,0 +1,86 @@
+{
+  "label": "rao_bell_e25_lf0.8__ramp_two_way",
+  "design_id": "rao_bell_e25_lf0.8",
+  "topology": "rao_bell",
+  "params": {
+    "area_ratio": 25.0,
+    "length_fraction": 0.8
+  },
+  "wedge_angle_deg": 5.0,
+  "cells": 3272,
+  "cores": 1,
+  "cells_per_throat_radius": 16,
+  "ambient": {
+    "label": "t0s",
+    "pressure_Pa": 101325.0,
+    "requested_pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "t_s": 0.0,
+    "altitude_m": 0.0
+  },
+  "chamber": {
+    "pressure_Pa": 10000000.0,
+    "temperature_K": 3615.6459633700365
+  },
+  "Rt_m": 0.13053338780800428,
+  "At_m2": 0.053529488313776775,
+  "eps": 25.0,
+  "exit_radius_m": 0.6526669390400214,
+  "length_m": 1.564154903444976,
+  "x_in_m": -0.426940651241151,
+  "u_exit_m_s": 3127.6575028689517,
+  "mission_file": "/home/skirk/Desktop/REPOS/rocket-engine-nozzle-simulation/missions/ramp_test_methalox_liftoff.json",
+  "x_exit_m": 1.564154903444976,
+  "x_end_m": 8.301564429407577,
+  "R_far_m": 2.69551099831071,
+  "end_time_s": 0.01835110989143522,
+  "average_last_fraction": 0.3,
+  "cfd": {
+    "enabled": true,
+    "docker_image": "opencfd/openfoam-default:2112",
+    "cores": 4,
+    "cells_per_core": 15000,
+    "finalists_per_topology": 1,
+    "ambient_points": "endpoints",
+    "mesh": "coarse",
+    "flow_throughs": 1.5,
+    "max_courant": 0.3,
+    "wedge_angle_deg": 5.0,
+    "far_radius_factor": 4.129994698789886,
+    "shock_cells": 1,
+    "plume_length_factor": 5.161445388878098,
+    "min_ambient_pressure_Pa": 1000.0,
+    "turbulence_intensity": 0.05,
+    "average_last_fraction": 0.3,
+    "end_time_s": 0.01835110989143522,
+    "n_writes": 60,
+    "cleanup": true,
+    "paraview": "pvbatch",
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12,
+      "resolution": [
+        1920,
+        800
+      ],
+      "keep_frames": false
+    },
+    "ambient_ramp": {
+      "coupling": "two_way",
+      "from_t": 0,
+      "to_t": 40,
+      "settle_flow_throughs": 1.0,
+      "hold_flow_throughs": 0.5
+    }
+  },
+  "jet": {
+    "fully_expanded_mach": 3.7697444364658246,
+    "jet_diameter_m": 1.1443403931671188,
+    "shock_cell_length_m": 5.432075647882559,
+    "exit_pressure_ratio": 0.7046415473147787
+  },
+  "isp_1d_s": 290.2574136511312,
+  "ramp": true,
+  "open_area_m2": 1.3382372078444194
+}

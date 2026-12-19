@@ -1,0 +1,144 @@
+{
+  "mission": "custom_nozzle_design",
+  "objective": "average_isp",
+  "ambient_mode": "constant",
+  "chamber": {
+    "T_K": 3534.1988569965115,
+    "p_Pa": 6000000.0,
+    "molar_mass": 21.63556792529811,
+    "composition": {
+      "CO": 0.17983974741291503,
+      "CO2": 0.12663394125472993,
+      "COOH": 1.2929107452197552e-05,
+      "H": 0.02383475190613559,
+      "HCO": 1.2252212553177708e-05,
+      "HO2": 0.00011934410540729527,
+      "H2": 0.08274099196893263,
+      "H2O": 0.4854466982978453,
+      "H2O2": 2.060783397507863e-05,
+      "O": 0.010980101668405792,
+      "OH": 0.0656042876033971,
+      "O2": 0.02475434662825085
+    },
+    "c_star": 1797.567086083429,
+    "gamma_eff": 1.2214427956081568,
+    "janaf_fit_error": 1.0912169193420775e-09
+  },
+  "designs": [
+    {
+      "topology": "rao_bell",
+      "params": {
+        "area_ratio": 12.0,
+        "length_fraction": 0.8
+      },
+      "Rt": 0.03546463303968366,
+      "eps": 12.0,
+      "length_m": 0.2623373855354272,
+      "exit_diameter_m": 0.24570618518607187,
+      "mdot": 13.188850838928637,
+      "points": [
+        {
+          "label": "30 kPa",
+          "t": null,
+          "h": null,
+          "v": null,
+          "m": null,
+          "pa": 30000.0,
+          "Ta": 230.0,
+          "weight": 1.0,
+          "cf": 1.687205285767222,
+          "isp": 309.2661295305884,
+          "thrust": 40000.0,
+          "mode": "attached"
+        }
+      ],
+      "isp_avg": 309.2661295305884,
+      "thrust_avg": 40000.0,
+      "mission": {},
+      "score": 309.2661295305884,
+      "feasible": true,
+      "violations": [],
+      "meta": {
+        "theta_n_deg": 26.657586014584485,
+        "theta_e_deg": 8.736965594166206
+      },
+      "id": "rao_bell_e12_lf0.8",
+      "rank_1d": 1
+    },
+    {
+      "topology": "custom",
+      "params": {
+        "contour_file": "contours/hand_designed_bell_e12.csv"
+      },
+      "Rt": 0.03547859804169942,
+      "eps": 12.000002666404,
+      "length_m": 0.24835018629189595,
+      "exit_diameter_m": 0.2458029648668941,
+      "mdot": 13.199239701056465,
+      "points": [
+        {
+          "label": "30 kPa",
+          "t": null,
+          "h": null,
+          "v": null,
+          "m": null,
+          "pa": 30000.0,
+          "Ta": 230.0,
+          "weight": 1.0,
+          "cf": 1.6858773196500694,
+          "isp": 309.0227122388907,
+          "thrust": 40000.00000000001,
+          "mode": "attached"
+        }
+      ],
+      "isp_avg": 309.0227122388907,
+      "thrust_avg": 40000.00000000001,
+      "mission": {},
+      "score": 309.0227122388907,
+      "feasible": true,
+      "violations": [],
+      "meta": {
+        "n_points": 51
+      },
+      "id": "custom_hand_designed_bell_e12",
+      "rank_1d": 2
+    },
+    {
+      "topology": "conical",
+      "params": {
+        "area_ratio": 12.0,
+        "half_angle_deg": 15.0
+      },
+      "Rt": 0.035666735154234054,
+      "eps": 12.0,
+      "length_m": 0.32979045773843335,
+      "exit_diameter_m": 0.2471063897089454,
+      "mdot": 13.339597615869845,
+      "points": [
+        {
+          "label": "30 kPa",
+          "t": null,
+          "h": null,
+          "v": null,
+          "m": null,
+          "pa": 30000.0,
+          "Ta": 230.0,
+          "weight": 1.0,
+          "cf": 1.6681386867444001,
+          "isp": 305.7712061013873,
+          "thrust": 39999.99999999999,
+          "mode": "attached"
+        }
+      ],
+      "isp_avg": 305.7712061013873,
+      "thrust_avg": 39999.99999999999,
+      "mission": {},
+      "score": 305.7712061013873,
+      "feasible": true,
+      "violations": [],
+      "meta": {},
+      "id": "conical_e12_a15",
+      "rank_1d": 3
+    }
+  ]
+}

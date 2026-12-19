@@ -24,8 +24,9 @@ DEFAULT_LOSSES = {
 DEFAULT_CFD = {
     "enabled": True,
     "docker_image": "opencfd/openfoam-default:2112",
-    "cores": 4,                      # upper limit; ~1 MPI rank per cells_per_core cells
-    "cells_per_core": 15000,
+    "cpus": "auto",                  # total CPUs to use (int or "auto" = all); see parallel.py
+    "concurrent_cases": 1,           # independent cases run at once; the CPUs are split between them
+    "min_cells_per_cpu": 15000,      # MPI ranks per case = min(CPU share, cells // this); 0 = full share
     "finalists_per_topology": 1,
     "ambient_points": "endpoints",   # "all" | "endpoints" | N | [times s (function) / indices]
     "mesh": "coarse",                # coarse | medium | fine | {"cells_per_throat_radius": N}
@@ -114,7 +115,14 @@ def load_mission(path) -> Mission:
         raise ValueError(f"objective must be one of {OBJECTIVES}")
     if objective in ("burnout_velocity", "burnout_altitude") and not (amb.mode == "function" and amb.vehicle):
         raise ValueError(f"objective '{objective}' needs ambient mode 'function' with a 'vehicle'")
-    cfd = {**DEFAULT_CFD, **d.get("cfd", {})}
+    user_cfd = dict(d.get("cfd", {}))
+    if "cores" in user_cfd:  # older name
+        user_cfd.setdefault("cpus", user_cfd.pop("cores"))
+    if "cells_per_core" in user_cfd:
+        user_cfd.setdefault("min_cells_per_cpu", user_cfd.pop("cells_per_core"))
+    cfd = {**DEFAULT_CFD, **user_cfd}
+    from .parallel import cpu_budget, concurrent_cases
+    cpu_budget(cfd), concurrent_cases(cfd)  # validate early
     cfd["video"] = {**DEFAULT_CFD["video"], **d.get("cfd", {}).get("video", {})}
     m = Mission(
         name=d["name"],

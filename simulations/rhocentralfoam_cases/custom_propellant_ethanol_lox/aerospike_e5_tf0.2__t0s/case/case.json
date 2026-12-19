@@ -1,0 +1,80 @@
+{
+  "label": "aerospike_e5_tf0.2__t0s",
+  "design_id": "aerospike_e5_tf0.2",
+  "topology": "aerospike",
+  "params": {
+    "area_ratio": 5.0,
+    "truncation_fraction": 0.2
+  },
+  "wedge_angle_deg": 5.0,
+  "cells": 2258,
+  "cores": 1,
+  "cells_per_throat_radius": 16,
+  "ambient": {
+    "label": "t0s",
+    "pressure_Pa": 101325.0,
+    "requested_pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "t_s": 0.0,
+    "altitude_m": 0.0
+  },
+  "chamber": {
+    "pressure_Pa": 1500000.0,
+    "temperature_K": 3036.345195037396
+  },
+  "Rt_m": 0.20016705823126296,
+  "At_m2": 0.12587372538540448,
+  "eps": 5.0,
+  "exit_radius_m": 0.44758714906126285,
+  "length_m": 0.20429534899644647,
+  "x_in_m": -0.15044547120636026,
+  "u_exit_m_s": 2398.825771892028,
+  "open_area_m2": 0.46131587400630875,
+  "mission_file": "/home/skirk/Desktop/REPOS/rocket-engine-nozzle-simulation/missions/custom_propellant_ethanol_lox.json",
+  "x_exit_m": 0.20429534899644647,
+  "x_end_m": 5.5753411377316,
+  "R_far_m": 1.56655502171442,
+  "end_time_s": 0.007160736735484365,
+  "average_last_fraction": 0.3,
+  "cfd": {
+    "enabled": true,
+    "docker_image": "opencfd/openfoam-default:2112",
+    "cores": 4,
+    "cells_per_core": 15000,
+    "finalists_per_topology": 1,
+    "ambient_points": [
+      0
+    ],
+    "mesh": "coarse",
+    "flow_throughs": 3,
+    "max_courant": 0.3,
+    "wedge_angle_deg": 5.0,
+    "far_radius_factor": 3.5,
+    "shock_cells": 2,
+    "plume_length_factor": 6.0,
+    "min_ambient_pressure_Pa": 1000.0,
+    "turbulence_intensity": 0.05,
+    "average_last_fraction": 0.3,
+    "end_time_s": null,
+    "n_writes": 10,
+    "cleanup": true,
+    "paraview": "pvbatch",
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12,
+      "resolution": [
+        1920,
+        800
+      ],
+      "keep_frames": false
+    }
+  },
+  "jet": {
+    "fully_expanded_mach": 2.3737575506247754,
+    "jet_diameter_m": 0.6863862098738485,
+    "shock_cell_length_m": 1.92985068101415,
+    "exit_pressure_ratio": 0.4684964721754164
+  },
+  "isp_1d_s": 218.03227176345075
+}

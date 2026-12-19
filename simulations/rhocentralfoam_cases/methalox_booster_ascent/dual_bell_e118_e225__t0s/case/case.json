@@ -1,0 +1,80 @@
+{
+  "label": "dual_bell_e118_e225__t0s",
+  "design_id": "dual_bell_e118_e225",
+  "topology": "dual_bell",
+  "params": {
+    "base_area_ratio": 18.0,
+    "extension_area_ratio": 25.0
+  },
+  "wedge_angle_deg": 5.0,
+  "cells": 3454,
+  "cores": 1,
+  "cells_per_throat_radius": 16,
+  "ambient": {
+    "label": "t0s",
+    "pressure_Pa": 101325.0,
+    "requested_pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "t_s": 0.0,
+    "altitude_m": 0.0
+  },
+  "chamber": {
+    "pressure_Pa": 10000000.0,
+    "temperature_K": 3615.6459633700365
+  },
+  "Rt_m": 0.13018822767637211,
+  "At_m2": 0.05324677416939743,
+  "eps": 25.0,
+  "exit_radius_m": 0.6509411383818606,
+  "length_m": 1.723533344672661,
+  "x_in_m": -0.4266931320836897,
+  "u_exit_m_s": 3127.6575028689517,
+  "open_area_m2": 1.331169354234936,
+  "mission_file": "/home/skirk/Desktop/REPOS/rocket-engine-nozzle-simulation/missions/methalox_booster_ascent.json",
+  "x_exit_m": 1.723533344672661,
+  "x_end_m": 9.53482700525499,
+  "R_far_m": 2.2782939843365124,
+  "end_time_s": 0.009554933807363305,
+  "average_last_fraction": 0.3,
+  "cfd": {
+    "enabled": true,
+    "docker_image": "opencfd/openfoam-default:2112",
+    "cores": 4,
+    "cells_per_core": 15000,
+    "finalists_per_topology": 1,
+    "ambient_points": [
+      0
+    ],
+    "mesh": "coarse",
+    "flow_throughs": 3,
+    "max_courant": 0.3,
+    "wedge_angle_deg": 5.0,
+    "far_radius_factor": 3.5,
+    "shock_cells": 2,
+    "plume_length_factor": 6.0,
+    "min_ambient_pressure_Pa": 1000.0,
+    "turbulence_intensity": 0.05,
+    "average_last_fraction": 0.3,
+    "end_time_s": null,
+    "n_writes": 10,
+    "cleanup": true,
+    "paraview": "pvbatch",
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12,
+      "resolution": [
+        1920,
+        800
+      ],
+      "keep_frames": false
+    }
+  },
+  "jet": {
+    "fully_expanded_mach": 3.39048271365004,
+    "jet_diameter_m": 0.8807998862110641,
+    "shock_cell_length_m": 3.7266565198034995,
+    "exit_pressure_ratio": 0.3521588840841535
+  },
+  "isp_1d_s": 291.79853755262957
+}

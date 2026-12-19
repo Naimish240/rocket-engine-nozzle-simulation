@@ -1,0 +1,4 @@
+rank,id,topology,feasible,score[average_isp],isp_avg_s,isp_min_s,isp_max_s,thrust_avg_N,Rt_m,eps,length_m,exit_diameter_m,violations
+1,rao_bell_e12_lf0.8,rao_bell,True,309.3,309.27,309.27,309.27,40000.0,0.03546,12.000,0.2623,0.2457,""
+2,custom_hand_designed_bell_e12,custom,True,309,309.02,309.02,309.02,40000.0,0.03548,12.000,0.2484,0.2458,""
+3,conical_e12_a15,conical,True,305.8,305.77,305.77,305.77,40000.0,0.03567,12.000,0.3298,0.2471,""

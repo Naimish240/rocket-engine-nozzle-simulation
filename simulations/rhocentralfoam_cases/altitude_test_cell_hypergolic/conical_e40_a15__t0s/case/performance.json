@@ -1,0 +1,15 @@
+{
+  "case": "conical_e40_a15__t0s",
+  "design_id": "conical_e40_a15",
+  "topology": "conical",
+  "ambient_Pa": 101399.2301741716,
+  "thrust_N": 1343.5219996149865,
+  "mdot_kg_s": 1.7673918064919447,
+  "isp_cfd_s": 77.51598488052467,
+  "isp_1d_s": 212.30919725436718,
+  "isp_ratio_cfd_1d": 0.365108934907106,
+  "thrust_unsteadiness": 0.08194119749049211,
+  "sim_time_s": 0.0027076597,
+  "outlet_mdot_kg_s": -1.8135358503404822e-10,
+  "wall_time_s": 4011.1697511672974
+}

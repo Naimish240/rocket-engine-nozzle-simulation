@@ -1,0 +1,76 @@
+{
+  "label": "custom_hand_designed_bell_e12__30_kPa",
+  "design_id": "custom_hand_designed_bell_e12",
+  "topology": "custom",
+  "params": {
+    "contour_file": "contours/hand_designed_bell_e12.csv"
+  },
+  "wedge_angle_deg": 5.0,
+  "cells": 7220,
+  "cores": 1,
+  "cells_per_throat_radius": 16,
+  "ambient": {
+    "label": "30 kPa",
+    "pressure_Pa": 30000.0,
+    "requested_pressure_Pa": 30000.0,
+    "temperature_K": 230.0,
+    "t_s": null,
+    "altitude_m": null
+  },
+  "chamber": {
+    "pressure_Pa": 6000000.0,
+    "temperature_K": 3534.1988569965115
+  },
+  "Rt_m": 0.03547859804169942,
+  "At_m2": 0.003954419807990797,
+  "eps": 12.000002666404,
+  "exit_radius_m": 0.12290148243344705,
+  "length_m": 0.24835018629189595,
+  "x_in_m": -0.31638073277605816,
+  "u_exit_m_s": 2956.185187219992,
+  "mission_file": "/home/skirk/Desktop/REPOS/rocket-engine-nozzle-simulation/missions/custom_nozzle_design.json",
+  "x_exit_m": 0.24835018629189595,
+  "x_end_m": 3.4568747157697133,
+  "R_far_m": 0.6502264214047986,
+  "end_time_s": 0.003829180389163125,
+  "average_last_fraction": 0.3,
+  "cfd": {
+    "enabled": true,
+    "docker_image": "opencfd/openfoam-default:2112",
+    "cores": 4,
+    "cells_per_core": 15000,
+    "finalists_per_topology": 1,
+    "ambient_points": "endpoints",
+    "mesh": "coarse",
+    "flow_throughs": 3.0,
+    "max_courant": 0.3,
+    "wedge_angle_deg": 5.0,
+    "far_radius_factor": 5.290631231864154,
+    "shock_cells": 2,
+    "plume_length_factor": 13.053237706938484,
+    "min_ambient_pressure_Pa": 1000.0,
+    "turbulence_intensity": 0.05,
+    "average_last_fraction": 0.3,
+    "end_time_s": null,
+    "n_writes": 10,
+    "cleanup": true,
+    "paraview": "pvbatch",
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12,
+      "resolution": [
+        1920,
+        800
+      ],
+      "keep_frames": false
+    }
+  },
+  "jet": {
+    "fully_expanded_mach": 3.7865138838924777,
+    "jet_diameter_m": 0.31058279850308534,
+    "shock_cell_length_m": 1.4813607823054618,
+    "exit_pressure_ratio": 1.8750599099369112
+  },
+  "isp_1d_s": 309.0227122388907
+}

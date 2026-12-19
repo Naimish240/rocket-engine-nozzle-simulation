@@ -1,0 +1,15 @@
+{
+  "case": "dual_bell_e118_e225__t0s",
+  "design_id": "dual_bell_e118_e225",
+  "topology": "dual_bell",
+  "ambient_Pa": 101325.0,
+  "thrust_N": 820620.5601064202,
+  "mdot_kg_s": 294.86029864544685,
+  "isp_cfd_s": 283.795442685131,
+  "isp_1d_s": 291.79853755262957,
+  "isp_ratio_cfd_1d": 0.9725732180338459,
+  "thrust_unsteadiness": 0.0033951222807784075,
+  "sim_time_s": 0.009554527,
+  "outlet_mdot_kg_s": 1.6462423886103364e-06,
+  "wall_time_s": 2528.191164255142
+}

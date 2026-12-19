@@ -1,20 +1,48 @@
 {
   "name": "smoke_test",
   "description": "Pipeline check: a small RP-1/LOX engine at constant sea-level ambient, one Rao bell, coarse mesh and a 1 ms run. Takes a few minutes on 4 cores.",
-  "propellants": {"fuel": "RP-1", "oxidizer": "LOX", "of_ratio": 2.4},
-  "chamber": {"pressure_Pa": 4.0e6, "contraction_ratio": 3.0, "L_star_m": 1.0},
-  "sizing": {"throat_radius_m": 0.03},
-  "ambient": {"mode": "constant", "pressure_Pa": 101325, "temperature_K": 288.15},
+  "propellants": {
+    "fuel": "RP-1",
+    "oxidizer": "LOX",
+    "of_ratio": 2.4
+  },
+  "chamber": {
+    "pressure_Pa": 4000000.0,
+    "contraction_ratio": 3.0,
+    "L_star_m": 1.0
+  },
+  "sizing": {
+    "throat_radius_m": 0.03
+  },
+  "ambient": {
+    "mode": "constant",
+    "pressure_Pa": 101325,
+    "temperature_K": 288.15
+  },
   "objective": "average_isp",
   "design_space": {
-    "rao_bell": {"area_ratio": [6, 8], "length_fraction": [0.8]}
+    "rao_bell": {
+      "area_ratio": [
+        6,
+        8
+      ],
+      "length_fraction": [
+        0.8
+      ]
+    }
   },
   "cfd": {
-    "cores": 4,
-    "mesh": {"cells_per_throat_radius": 14},
+    "mesh": {
+      "cells_per_throat_radius": 14
+    },
     "end_time_s": 0.0006,
     "n_writes": 10,
-    "video": {"enabled": true, "frames": 20, "fps": 8},
-    "cleanup": false
+    "video": {
+      "enabled": true,
+      "frames": 20,
+      "fps": 8
+    },
+    "cleanup": false,
+    "cpus": 4
   }
 }

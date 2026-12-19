@@ -422,8 +422,10 @@ def write_case(root: Path, m, gm, rec, g, sample, cfd: dict, label: str, size_pr
     }
     write_fields(case, bm.meta["walls"], s)
     _constant(case, gm.gas)
-    # small 2D meshes run faster on fewer ranks: ~1 rank per 15k cells, capped at cfd.cores
-    cores = max(1, min(int(cfd["cores"]), bm.n_cells // int(cfd.get("cells_per_core", 15000))))
+    # MPI ranks: this case's share of cfd.cpus, but no more than its mesh can use well
+    from .parallel import cpus_per_case, mpi_ranks
+    share = cpus_per_case(cfd)
+    cores = mpi_ranks(cfd, bm.n_cells, share)
     _system(case, s, bm.meta["walls"], cores, bm.meta)
     (case / "allrun.sh").write_text(ALLRUN)
     (case / "allclean.sh").write_text(ALLCLEAN)
@@ -433,7 +435,7 @@ def write_case(root: Path, m, gm, rec, g, sample, cfd: dict, label: str, size_pr
 
     info = {
         "label": label, "design_id": rec["id"], "topology": rec["topology"], "params": rec["params"],
-        "wedge_angle_deg": cfd["wedge_angle_deg"], "cells": bm.n_cells, "cores": cores, "cells_per_throat_radius": N,
+        "wedge_angle_deg": cfd["wedge_angle_deg"], "cells": bm.n_cells, "mpi_ranks": cores, "cpus_allotted": share, "cells_per_throat_radius": N,
         "ambient": {"label": sample.label, "pressure_Pa": pa, "requested_pressure_Pa": sample.pressure,
                     "temperature_K": sample.temperature, "t_s": sample.t, "altitude_m": sample.h},
         "chamber": {"pressure_Pa": m.pc, "temperature_K": gm.chamber.T},
@@ -499,7 +501,7 @@ With OpenFOAM v2112 sourced (or inside the `opencfd/openfoam-default:2112` conta
 2. Check the mesh validity with `checkMesh`
 3. Copy the initial conditions with `cp -r 0.orig 0`
 4. Initialise the engine interior with the quasi-1D solution with `setFields`
-5. Set number of CPU cores in `system/decomposeParDict`
+5. Set the number of MPI ranks in `system/decomposeParDict` (written from `cfd.cpus`)
 6. Set up the case for parallel processing by running `decomposePar`
 7. Run the simulation in parallel with `mpirun -np <core_count> rhoCentralFoam -parallel`
 8. Merge the simulation outputs with `reconstructPar`

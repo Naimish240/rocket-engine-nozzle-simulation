@@ -106,7 +106,6 @@
     }
   },
   "cfd": {
-    "cores": 4,
     "finalists_per_topology": 1,
     "ambient_points": "endpoints",
     "mesh": "coarse",
@@ -115,6 +114,7 @@
       "enabled": true,
       "frames": 60,
       "fps": 12
-    }
+    },
+    "cpus": 4
   }
 }

@@ -2,6 +2,8 @@
 
 OpenFOAM turbulent compressible flow simulation of liquid rocket engine nozzles, with an automated pipeline that picks the best nozzle topology for a given set of mission parameters.
 
+> This project was originally done in '22 as a part of my Bachelor's thesis, but I subsequently lost the laptop and harddrive I had my code and results on, so I recreated it both from memory and leveraging Claude to convert my scripts into a library that can be used to generate and run cases, instead of having to manually hard-code them one by one. When I ran this back then, I used the SASTRA University HPC, where I was allocated 20 IBM Power9 CPU cores, 64 GB RAM and 4 TB disk space.
+
 ## **Abstract**
 
 The nozzle is where a liquid rocket engine turns chamber enthalpy into thrust. The right shape depends on the mission: a sea-level test stand, a first stage climbing through the atmosphere, and a vacuum upper stage all want different nozzles. This project is an end-to-end tool for that trade study.
@@ -24,8 +26,6 @@ The tool then does the following:
 The ambient pressure can be:
 - **(a) constant**: a test stand, sea level, or near-vacuum.
 - **(b) any mathematical function (SymPy)**: of time, altitude, velocity, vehicle mass and the engine's own thrust, evaluated at every time step. With a `vehicle` block, the tool integrates a vertical ascent separately for each nozzle candidate, so a nozzle with more sea-level thrust climbs faster and sees lower pressure sooner. With a thrust-dependent expression it can model, for example, an altitude test cell whose diffuser back-pressure rises with thrust.
-
-The solver setup follows Andrey Shornikov's [*Taming of the Fire*](https://andrey-shornikov.medium.com/taming-of-the-fire-tribute-to-the-unsung-hero-of-space-exploration-96ccb9964b00) RD-107 study (rhoCentralFoam, k-ε, wedge, `waveTransmissive` far field, `setFields`-initialised chamber, JANAF thermo). `missions/rd107_soyuz_first_stage.json` is one example mission built on it.
 
 ## **General Instructions**
 
@@ -59,7 +59,8 @@ Useful flags for `run`:
 |---|---|
 | `--only rao_bell,aerospike` | CFD only for these topologies |
 | `--generate-only` | write the OpenFOAM cases but don't run them |
-| `--cores 4` | upper limit on MPI ranks; the tool uses about one rank per 15k cells, since small 2D meshes run *slower* on many ranks |
+| `--cpus 2` | total CPUs the CFD may use (overrides `cfd.cpus`); see *Parallel runs* below |
+| `--concurrent 2` | run this many cases at the same time, splitting the CPUs between them |
 | `--native` | use a locally sourced OpenFOAM instead of Docker |
 | `--ambient-points "[0, 60]"` | which moments of the ambient history get a CFD run |
 | `--set cfd.flow_throughs=3` | override any `cfd.`, `losses.` or `constraints.` value without editing the JSON (repeatable) |
@@ -68,6 +69,7 @@ Re-run or re-render a single generated case:
 
 ```sh
 python -m nozzleopt case   simulations/rhocentralfoam_cases/<mission>/<case_folder> --keep   # keep the solution data
+python -m nozzleopt case   simulations/rhocentralfoam_cases/<mission>/<case_folder> --cpus 4 --min-cells-per-cpu 0   # force 4 MPI ranks
 python -m nozzleopt render simulations/rhocentralfoam_cases/<mission>/<case_folder>          # needs the time dirs
 ```
 
@@ -80,29 +82,46 @@ Every case is also a plain OpenFOAM case. As in the ventilation project, you can
   * `screening_score_vs_eps.png`, `best_per_topology_isp.png`, `ambient_history.png`
   * `ranking.md` / `ranking.json`: the final topology ranking, the CFD runs, and the CFD/1D Isp ratio for each
 * `simulations/rhocentralfoam_cases/<mission>/<case>/screenshots/`: the `.mp4` video, `Ma.png`, `T.png`, `p.png`, `U.png` and `thrust_history.png`
-* `.../<case>/case/state.pvsm`: ParaView state. Load it with *File → Load State*; after a cleanup, re-run the case with `--keep` first.
+* `.../<case>/case/state.pvsm`: ParaView state. Load it with *File -> Load State*; after a cleanup, re-run the case with `--keep` first.
 
 ### Designing your own nozzle
 
 Use the `custom` topology. The contour runs from the throat `(0, 1)` to the exit in units of the throat radius: x must increase and r must not decrease. The tool adds the chamber and converging section, sizes the throat for your thrust, and the exit area ratio is `r_exit²`. See `missions/contours/hand_designed_bell_e12.csv` and `missions/custom_nozzle_design.json`. To study one nozzle rather than search a family, give the design space a single point.
+
+### Parallel runs (MPI)
+
+The CPU budget lives in the mission's `cfd` block (or `--cpus` / `--concurrent` on the command line):
+
+| setting | meaning |
+|---|---|
+| `cpus` | total CPUs nozzleopt may use: an integer, or `"auto"` for every logical CPU of the machine (`cores` still works as an older name) |
+| `concurrent_cases` | how many independent CFD cases run at the same time; each gets `cpus // concurrent_cases` CPUs |
+| `min_cells_per_cpu` | a case uses `min(its CPU share, cells / min_cells_per_cpu)` MPI ranks (default 15000); `0` uses its full share |
+
+When a case gets more than one rank, `allrun.sh` (and `ramp_tools.sh` for ramps) runs `decomposePar` (scotch), then `mpirun -np N rhoCentralFoam -parallel` (with `--oversubscribe` under Open MPI), then `reconstructPar`. The number of ranks is written to `system/decomposeParDict`. Each case's Docker container is limited to its CPU share (`docker run --cpus`), so the budget holds even with other work on the machine. Stopping a run (Ctrl-C or `kill`) also stops its container.
+
+Which setting to use:
+- **Small 2D meshes** (the coarse presets, 2–10k cells) scale poorly with MPI, so it's usually faster to run several cases at once with one CPU each. For example, a laptop with `cpus: 4, concurrent_cases: 4` runs 4 finalists side by side.
+- **Big meshes** (`fine`, the large plume boxes of low-pressure or ramp cases, 30k+ cells) benefit from MPI. Give one case all the CPUs (`concurrent_cases: 1`) and let `min_cells_per_cpu` choose the ranks, or force them with `0`.
+- **On an HPC node** (e.g. 20 cores), run natively without Docker: `python -m nozzleopt run mission.json --native --cpus 20 --concurrent 5` gives 5 cases × 4 CPUs each.
 
 ### Simulation duration and disk space
 
 The simulated time is **not fixed**. Set it per mission in the `cfd` block:
 
 * `"end_time_s": 0.004` sets an explicit end time, or
-* leave `end_time_s` out and the tool uses `flow_throughs × (domain length) / (exit velocity)` (default 1.5 flow-throughs). This scales automatically with engine size.
+* leave `end_time_s` out and the tool uses `flow_throughs  x  (domain length) / (exit velocity)` (default 1.5 flow-throughs). This scales automatically with engine size.
 
 **Lower ambient pressure needs a bigger box and a longer run.** The jet expands to the ambient pressure: its fully expanded Mach number M_j and diameter D_j grow, and so does the shock-cell spacing (Prandtl: L_s ≈ 1.306 D_j √(M_j² − 1)). With `"plume_length_factor": "auto"` and `"far_radius_factor": "auto"`, the tool sizes the plume box to fit `shock_cells` cells and the end time follows from the box length. For the RD-107 Rao bell (De = 0.79 m) on a coarse mesh, with 2 shock cells and 3 flow-throughs:
 
 | p_a | p_e/p_a | M_j | D_j/D_e | L_s/D_e | box (D_e) | cells | simulated time | wall time here |
 |---|---|---|---|---|---|---|---|---|
-| 101 kPa | 0.24 (overexpanded) | 3.1 | 0.60 | 2.3 | 5.6 | 3.4k | 5.9 ms | ~0.5–1 h |
-| 30 kPa | 0.82 | 3.8 | 0.93 | 4.5 | 9.9 | 5.3k | 9.3 ms | ~1.3–2 h |
-| 10 kPa | 2.5 (underexpanded) | 4.5 | 1.40 | 8.0 | 16.9 | 9.3k | 14.7 ms | ~4–6 h |
+| 101 kPa | 0.24 (overexpanded) | 3.1 | 0.60 | 2.3 | 5.6 | 3.4k | 5.9 ms | ~0.5-1 h |
+| 30 kPa | 0.82 | 3.8 | 0.93 | 4.5 | 9.9 | 5.3k | 9.3 ms | ~1.3-2 h |
+| 10 kPa | 2.5 (underexpanded) | 4.5 | 1.40 | 8.0 | 16.9 | 9.3k | 14.7 ms | ~4-6 h |
 | 1 kPa | 25 | 6.1 | 3.3 | 26 | 40 (capped) | 32k | 33 ms | ~1 day+ |
 
-Near vacuum the first shock cell alone is about 26 exit diameters long. Either set `"shock_cells": 0.5` to look at the near-field bloom, or use more cores and a coarser mesh.
+Near vacuum the first shock cell alone is about 26 exit diameters long. Either set `"shock_cells": 0.5` to look at the near-field bloom, or use more CPUs (`cfd.cpus`) and a coarser mesh.
 
 ### Ambient ramp: the plume through a changing atmosphere (`cfd.ambient_ramp`)
 
@@ -130,7 +149,7 @@ This is *time compression*: tens of seconds of mission become tens of millisecon
 
 Outputs: `ramp_history.csv` (each stage: mission time, altitude, velocity, mass, p_a, CFD and 1D thrust and Isp), `screenshots/ramp_trajectory.png` (CFD-coupled stages over the 1D trajectory), and the video with mission time, altitude and p_a on each frame. Interrupted runs resume with `python -m nozzleopt case <case folder>` (state in `ramp_state.json`). `./ramp_tools.sh prepare | segment <endTime> | finish` are the building blocks.
 
-Cost on a desktop: `ramp_test_methalox_liftoff.json` (101 → ~60 kPa, 3.3k cells, ~18 ms of CFD) takes about 2 hours. `two_way_ascent_ramp_100s.json` (100 s, down to the 1 kPa floor) needs ~30k cells and ~170 ms of CFD, roughly a week, so use a workstation. A literal 100 s at real time would need about 7×10⁸ explicit time steps (about a year and 1 TB), so time compression is the only practical route.
+Cost on a desktop: `ramp_test_methalox_liftoff.json` (101 -> ~60 kPa, 3.3k cells, ~18 ms of CFD) takes about 2 hours. `two_way_ascent_ramp_100s.json` (100 s, down to the 1 kPa floor) needs ~30k cells and ~170 ms of CFD, roughly a week, so use a workstation. A literal 100 s at real time would need about 7 x 10^8 explicit time steps (about a year and 1 TB), so time compression is the only practical route.
 
 The solver log is thinned to every 100th time step (set `LOG_EVERY` to change it). Thrust and mass-flow histories are recorded separately by function objects.
 
@@ -187,7 +206,10 @@ All inputs live in one JSON file. Annotated reference:
   },
 
   "cfd": {
-    "cores": 4, "finalists_per_topology": 1,
+    "cpus": 2,                                       // total CPUs for CFD (int, or "auto" = all of this machine's)
+    "concurrent_cases": 1,                           // cases run at the same time; cpus are split between them
+    "min_cells_per_cpu": 15000,                      // MPI ranks per case = min(CPU share, cells / this); 0 = full share
+    "finalists_per_topology": 1,
     "ambient_points": "endpoints",                   // "all" | "endpoints" | N | [times in s] (function) / [indices]
     "mesh": "coarse",                                // coarse (16 cells/Rt) | medium (24) | fine (40) | {"cells_per_throat_radius": N}
     "end_time_s": null, "flow_throughs": 1.5, "max_courant": 0.3,
@@ -220,12 +242,12 @@ All inputs live in one JSON file. Annotated reference:
 Our pipeline for each mission is:
 
 - First, we solve the chamber equilibrium (Cantera, NASA Glenn species) at the given O/F and chamber pressure. Its temperature comes from an enthalpy balance with the liquid propellants' heats of formation (CEA values), unless the mission fixes it.
-- Next, we freeze the chamber composition and fit OpenFOAM `janaf` coefficients (200–1000–6000 K) and a Sutherland law (GRI-3.0 transport) for it.
+- Next, we freeze the chamber composition and fit OpenFOAM `janaf` coefficients (200-1000-6000 K) and a Sutherland law (GRI-3.0 transport) for it.
 - Then, we build a quasi-1D isentropic table for that variable-cp gas (throat, c*, p/T/u/M against area ratio).
 - After that, we generate every design in the design space. Rao bells use digitised θn/θe charts. Truncated ideal contours come from our own axisymmetric MOC (circular-arc throat kernel, mass-traced transition region, about 1 % mass-balance error). The aerospike uses Angelino's approximate plug contour with an annular duct.
 - We then size the throat from the thrust requirement and evaluate the design along its ambient history: Summerfield separation, dual-bell mode switching, aerospike altitude compensation, and for function ambients, the coupled vehicle ascent.
 - Next, we pick the best feasible design of each topology and write a blockMesh wedge case for each requested ambient sample: multi-block, graded towards the throat and walls, with the plume box downstream.
-- Then, we run `blockMesh → checkMesh → setFields → decomposePar → rhoCentralFoam → reconstructPar` in the OpenFOAM container.
+- Then, we run `blockMesh -> checkMesh -> setFields -> decomposePar -> rhoCentralFoam -> reconstructPar` in the OpenFOAM container.
 - After that, we compute thrust from the `forces` function object on the injector face and walls, plus an inlet-momentum correction, then Isp from the inlet mass flow. Both are averaged over the last 30 % of the run.
 - Then, we open the case in ParaView (`pvbatch`), slice the wedge, mirror it, and save the animation frames, last-time screenshots and `state.pvsm`. ffmpeg encodes the frames into an mp4.
 - Finally, we delete the solution data and rank the topologies, using the 1D objective corrected by the CFD/1D Isp ratio.
@@ -292,7 +314,3 @@ This project makes use of the following software:
 * Coarse 2D RANS with wall functions is meant for *ranking* topologies. Use `"mesh": "fine"` and a longer `end_time_s` for absolute numbers.
 * The CFD far field cannot hold a true vacuum; `min_ambient_pressure_Pa` (default 1 kPa) floors it.
 * Rao angles come from digitised charts. The MOC uses an effective constant γ fitted to the 1D gas.
-
-## **Reference**
-
-A. Shornikov, *Taming of the Fire. Tribute to the Unsung Hero of space exploration*, Medium, 2021.

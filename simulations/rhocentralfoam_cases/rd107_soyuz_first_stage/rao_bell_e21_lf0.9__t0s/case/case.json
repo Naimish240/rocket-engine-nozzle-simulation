@@ -1,0 +1,79 @@
+{
+  "label": "rao_bell_e21_lf0.9__t0s",
+  "design_id": "rao_bell_e21_lf0.9",
+  "topology": "rao_bell",
+  "params": {
+    "area_ratio": 21.0,
+    "length_fraction": 0.9
+  },
+  "wedge_angle_deg": 5.0,
+  "cells": 3568,
+  "cores": 1,
+  "cells_per_throat_radius": 16,
+  "ambient": {
+    "label": "t0s",
+    "pressure_Pa": 101325.0,
+    "requested_pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "t_s": 0.0,
+    "altitude_m": 0.0
+  },
+  "chamber": {
+    "pressure_Pa": 5850000.0,
+    "temperature_K": 3631.759670737762
+  },
+  "Rt_m": 0.08589321894506359,
+  "At_m2": 0.023177555523628355,
+  "eps": 21.0,
+  "exit_radius_m": 0.3936121774991689,
+  "length_m": 1.0374682189263111,
+  "x_in_m": -0.428261895189674,
+  "u_exit_m_s": 3005.8381356351047,
+  "mission_file": "/home/skirk/Desktop/REPOS/rocket-engine-nozzle-simulation/missions/rd107_soyuz_first_stage.json",
+  "x_exit_m": 1.0374682189263111,
+  "x_end_m": 5.760814348916338,
+  "R_far_m": 1.3776426212470911,
+  "end_time_s": 0.006177055414993251,
+  "average_last_fraction": 0.3,
+  "cfd": {
+    "enabled": true,
+    "docker_image": "opencfd/openfoam-default:2112",
+    "cores": 4,
+    "cells_per_core": 15000,
+    "finalists_per_topology": 1,
+    "ambient_points": [
+      0
+    ],
+    "mesh": "coarse",
+    "flow_throughs": 3.0,
+    "max_courant": 0.3,
+    "wedge_angle_deg": 5.0,
+    "far_radius_factor": 3.5,
+    "shock_cells": 2,
+    "plume_length_factor": 6.0,
+    "min_ambient_pressure_Pa": 1000.0,
+    "turbulence_intensity": 0.05,
+    "average_last_fraction": 0.3,
+    "end_time_s": null,
+    "n_writes": 10,
+    "cleanup": true,
+    "paraview": "pvbatch",
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12,
+      "resolution": [
+        1920,
+        800
+      ],
+      "keep_frames": false
+    }
+  },
+  "jet": {
+    "fully_expanded_mach": 3.1239831568435203,
+    "jet_diameter_m": 0.46853362411404126,
+    "shock_cell_length_m": 1.810997771548631,
+    "exit_pressure_ratio": 0.2429916583225456
+  },
+  "isp_1d_s": 270.37260504643643
+}

@@ -1,0 +1,2 @@
+rank,id,topology,feasible,score[burnout_velocity],isp_avg_s,isp_min_s,isp_max_s,thrust_avg_N,Rt_m,eps,length_m,exit_diameter_m,violations
+1,rao_bell_e25_lf0.8,rao_bell,True,2664,320.02,290.26,333.72,937151.7,0.13053,25.000,1.5642,1.3053,""

@@ -1,0 +1,15 @@
+{
+  "case": "custom_hand_designed_bell_e12__30_kPa",
+  "design_id": "custom_hand_designed_bell_e12",
+  "topology": "custom",
+  "ambient_Pa": 30000.0,
+  "thrust_N": 38998.04032209511,
+  "mdot_kg_s": 13.113430408969696,
+  "isp_cfd_s": 303.2534794526873,
+  "isp_1d_s": 309.0227122388907,
+  "isp_ratio_cfd_1d": 0.9813307159709884,
+  "thrust_unsteadiness": 0.0018635483546617223,
+  "sim_time_s": 0.0038290146,
+  "outlet_mdot_kg_s": 4.688567661478788e-11,
+  "wall_time_s": 8388.180994033813
+}

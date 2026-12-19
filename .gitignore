@@ -8,3 +8,5 @@ simulations/**/case/[1-9]*/
 simulations/**/case/0.[0-9]*/
 simulations/**/case/constant/polyMesh/
 simulations/**/screenshots/frames/
+
+*.log
