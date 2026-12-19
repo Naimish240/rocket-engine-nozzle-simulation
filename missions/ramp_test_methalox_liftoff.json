@@ -1,0 +1,65 @@
+{
+  "name": "ramp_test_methalox_liftoff",
+  "description": "Short two-way ambient-ramp test: the first 40 s of the methalox booster ascent for its best Rao bell. The CFD thrust drives the vehicle, and std_p(h) of the CFD-driven altitude sets each segment's ambient. Use it to check the ramp machinery (about an hour on a desktop) before long ramps such as two_way_ascent_ramp_100s.json.",
+  "propellants": {
+    "fuel": "LCH4",
+    "oxidizer": "LOX",
+    "of_ratio": 3.6
+  },
+  "chamber": {
+    "pressure_Pa": 10000000.0,
+    "contraction_ratio": 3.0,
+    "L_star_m": 1.0
+  },
+  "sizing": {
+    "thrust_N": 850000,
+    "at_altitude_m": 0
+  },
+  "ambient": {
+    "mode": "function",
+    "pressure_Pa": "std_p(h)",
+    "temperature_K": "std_T(h)",
+    "time_steps": 160,
+    "vehicle": {
+      "initial_mass_kg": 560000,
+      "engines": 9,
+      "drag_coefficient": 0.35,
+      "reference_area_m2": 10.5,
+      "propellant_mass_kg": 410000
+    }
+  },
+  "objective": "burnout_velocity",
+  "constraints": {
+    "max_exit_diameter_m": 1.35,
+    "max_length_m": 2.2
+  },
+  "design_space": {
+    "rao_bell": {
+      "area_ratio": [
+        25
+      ],
+      "length_fraction": [
+        0.8
+      ]
+    }
+  },
+  "cfd": {
+    "finalists_per_topology": 1,
+    "mesh": "coarse",
+    "plume_length_factor": "auto",
+    "far_radius_factor": "auto",
+    "shock_cells": 1,
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12
+    },
+    "ambient_ramp": {
+      "coupling": "two_way",
+      "from_t": 0,
+      "to_t": 40,
+      "settle_flow_throughs": 1.0,
+      "hold_flow_throughs": 0.5
+    }
+  }
+}

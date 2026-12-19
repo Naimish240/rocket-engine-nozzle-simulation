@@ -1,0 +1,28 @@
+[
+  {
+    "id": "rao_bell_e21_lf0.9",
+    "topology": "rao_bell",
+    "score_1d": 298.2231842586233,
+    "isp_avg_1d": 298.2231842586233,
+    "cfd_runs": 1,
+    "cfd_over_1d_isp": 0.9317598937019236,
+    "isp_avg_corrected": 277.872402464264,
+    "cfd": [
+      {
+        "case": "rao_bell_e21_lf0.9__t0s",
+        "design_id": "rao_bell_e21_lf0.9",
+        "topology": "rao_bell",
+        "ambient_Pa": 101325.0,
+        "thrust_N": 189604.03383562973,
+        "mdot_kg_s": 76.74678628128844,
+        "isp_cfd_s": 251.92234973797977,
+        "isp_1d_s": 270.37260504643643,
+        "isp_ratio_cfd_1d": 0.9317598937019236,
+        "thrust_unsteadiness": 0.0018305292149706227,
+        "sim_time_s": 0.0061761105,
+        "outlet_mdot_kg_s": 4.341310519314202e-11,
+        "wall_time_s": 3591.255935192108
+      }
+    ]
+  }
+]

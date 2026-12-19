@@ -1,0 +1,69 @@
+{
+  "label": "rao_bell_e6_lf0.8__101.325_kPa",
+  "design_id": "rao_bell_e6_lf0.8",
+  "topology": "rao_bell",
+  "params": {
+    "area_ratio": 6.0,
+    "length_fraction": 0.8
+  },
+  "wedge_angle_deg": 5.0,
+  "cells": 5194,
+  "cores": 1,
+  "cells_per_throat_radius": 14,
+  "ambient": {
+    "label": "101.325 kPa",
+    "pressure_Pa": 101325.0,
+    "requested_pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "t_s": null,
+    "altitude_m": null
+  },
+  "chamber": {
+    "pressure_Pa": 4000000.0,
+    "temperature_K": 3549.9623045737035
+  },
+  "Rt_m": 0.03,
+  "At_m2": 0.0028274333882308137,
+  "eps": 6.0,
+  "exit_radius_m": 0.07348469228349533,
+  "length_m": 0.13103665486068358,
+  "x_exit_m": 0.13103665486068358,
+  "x_end_m": 1.8946692696645715,
+  "R_far_m": 0.3674234614174766,
+  "end_time_s": 0.0006,
+  "average_last_fraction": 0.3,
+  "cfd": {
+    "enabled": true,
+    "docker_image": "opencfd/openfoam-default:2112",
+    "cores": 4,
+    "cells_per_core": 15000,
+    "finalists_per_topology": 1,
+    "ambient_points": "endpoints",
+    "mesh": {
+      "cells_per_throat_radius": 14
+    },
+    "flow_throughs": 2.0,
+    "max_courant": 0.2,
+    "wedge_angle_deg": 5.0,
+    "far_radius_factor": 5.0,
+    "plume_length_factor": 12.0,
+    "min_ambient_pressure_Pa": 1000.0,
+    "turbulence_intensity": 0.05,
+    "average_last_fraction": 0.3,
+    "end_time_s": 0.0006,
+    "n_writes": 10,
+    "cleanup": false,
+    "paraview": "pvbatch",
+    "video": {
+      "enabled": true,
+      "frames": 20,
+      "fps": 8,
+      "resolution": [
+        1920,
+        800
+      ],
+      "keep_frames": false
+    }
+  },
+  "isp_1d_s": 267.4087856362561
+}

@@ -1,0 +1,120 @@
+{
+  "name": "rd107_soyuz_first_stage",
+  "description": "Example: one RD-107 thrust chamber on a Soyuz-like first stage (RP-1/LOX, O/F 2.51, 5.85 MPa, as in Shornikov 2021). Ambient pressure follows the US-76 atmosphere along a 1-DOF vertical ascent that is integrated for every candidate nozzle, so a nozzle with more sea-level thrust climbs faster and sees lower pressure sooner.",
+  "propellants": {
+    "fuel": "RP-1",
+    "oxidizer": "LOX",
+    "of_ratio": 2.51
+  },
+  "chamber": {
+    "pressure_Pa": 5850000.0,
+    "temperature_K": null,
+    "contraction_ratio": 3.0,
+    "L_star_m": 1.1,
+    "convergent_half_angle_deg": 30.0
+  },
+  "sizing": {
+    "thrust_N": 205000,
+    "at_altitude_m": 0
+  },
+  "ambient": {
+    "mode": "function",
+    "pressure_Pa": "std_p(h)",
+    "temperature_K": "std_T(h)",
+    "time_steps": 120,
+    "vehicle": {
+      "initial_mass_kg": 305000,
+      "engines": 20,
+      "drag_coefficient": 0.4,
+      "reference_area_m2": 20.0,
+      "propellant_mass_kg": 180000
+    }
+  },
+  "objective": "average_isp",
+  "constraints": {
+    "max_exit_diameter_m": 0.8,
+    "max_length_m": 1.3
+  },
+  "losses": {
+    "separation_pressure_ratio": 0.4,
+    "aerospike_efficiency": 0.98,
+    "dual_bell_transition_loss": 0.01
+  },
+  "design_space": {
+    "conical": {
+      "area_ratio": {
+        "min": 6,
+        "max": 30,
+        "n": 9
+      },
+      "half_angle_deg": [
+        12,
+        15,
+        18
+      ]
+    },
+    "rao_bell": {
+      "area_ratio": {
+        "min": 6,
+        "max": 30,
+        "n": 9
+      },
+      "length_fraction": [
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ]
+    },
+    "truncated_ideal": {
+      "area_ratio": {
+        "min": 6,
+        "max": 30,
+        "n": 9
+      },
+      "design_area_ratio_factor": [
+        1.25,
+        1.5,
+        2.0
+      ]
+    },
+    "dual_bell": {
+      "base_area_ratio": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "extension_area_ratio": [
+        16,
+        20,
+        25,
+        30
+      ]
+    },
+    "aerospike": {
+      "area_ratio": {
+        "min": 6,
+        "max": 30,
+        "n": 9
+      },
+      "truncation_fraction": [
+        0.2,
+        0.3,
+        0.4
+      ]
+    }
+  },
+  "cfd": {
+    "cores": 4,
+    "finalists_per_topology": 1,
+    "ambient_points": "endpoints",
+    "mesh": "coarse",
+    "flow_throughs": 3.0,
+    "video": {
+      "enabled": true,
+      "frames": 60,
+      "fps": 12
+    }
+  }
+}

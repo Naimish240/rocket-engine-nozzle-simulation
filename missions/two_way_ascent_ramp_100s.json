@@ -1,0 +1,61 @@
+{
+  "name": "two_way_ascent_ramp_100s",
+  "description": "Two-way ambient ramp: one nozzle, the first 100 s of a 9-engine methalox booster ascent, in a single CFD run. The far-field ambient steps down in segments; after each segment the CFD thrust and mass flow advance the vehicle (mass, drag, gravity) over that segment's mission time and the ambient expression std_p(h) gives the next p_a. 100 s of mission time is compressed into tens of ms of CFD time (valid while p_a changes by <~10 % per near-field flow-through). Expensive: see cfd.ambient_ramp.estimate_on_this_machine.",
+  "propellants": {
+    "fuel": "LCH4",
+    "oxidizer": "LOX",
+    "of_ratio": 3.6
+  },
+  "chamber": {
+    "pressure_Pa": 10000000.0,
+    "contraction_ratio": 3.0,
+    "L_star_m": 1.0
+  },
+  "sizing": {
+    "thrust_N": 850000,
+    "at_altitude_m": 0
+  },
+  "ambient": {
+    "mode": "function",
+    "pressure_Pa": "std_p(h)",
+    "temperature_K": "std_T(h)",
+    "time_steps": 200,
+    "vehicle": {
+      "initial_mass_kg": 560000,
+      "propellant_mass_kg": 410000,
+      "engines": 9,
+      "drag_coefficient": 0.35,
+      "reference_area_m2": 10.5
+    }
+  },
+  "objective": "burnout_velocity",
+  "design_space": {
+    "rao_bell": {
+      "area_ratio": [
+        25
+      ],
+      "length_fraction": [
+        0.8
+      ]
+    }
+  },
+  "cfd": {
+    "finalists_per_topology": 1,
+    "mesh": "coarse",
+    "plume_length_factor": "auto",
+    "far_radius_factor": "auto",
+    "shock_cells": 1,
+    "min_ambient_pressure_Pa": 1000,
+    "ambient_ramp": {
+      "coupling": "two_way",
+      "from_t": 0,
+      "to_t": 100,
+      "segments": "auto",
+      "max_pressure_step_per_flow_through": 0.1,
+      "settle_flow_throughs": 1.5,
+      "hold_flow_throughs": 1.0,
+      "segment_average_fraction": 0.5,
+      "estimate_on_this_machine": "to 30 kPa: ~3-5 h, 0.3-0.4 GB peak; to 10 kPa: ~10 h, ~0.6 GB peak; down to the 1 kPa floor (~100 s of a real ascent): days, several GB. A literal 100 s at real time would take ~1 year and ~1 TB."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "altitude_test_cell_hypergolic",
+  "description": "Mode (b), ambient pressure as a function of thrust and time: a UDMH/N2O4 apogee-class engine fired in an ejector-diffuser altitude test cell. The cell is pumped down after ignition (exponential in t), and the diffuser's back pressure rises with the engine's own thrust F (the 0.02*F term). That makes the pressure/thrust loop implicit, and it is solved every time step.",
+  "propellants": {"fuel": "UDMH", "oxidizer": "N2O4", "of_ratio": 2.6},
+  "chamber": {"pressure_Pa": 1.5e6, "contraction_ratio": 4.0, "L_star_m": 0.9},
+  "sizing": {"throat_radius_m": 0.025},
+  "ambient": {
+    "mode": "function",
+    "pressure_Pa": "1500 + 0.02*F + (101325 - 1500)*exp(-t/1.5)",
+    "temperature_K": "288.15",
+    "burn_time_s": 20,
+    "time_steps": 200
+  },
+  "objective": "impulse",
+  "constraints": {"max_exit_diameter_m": 0.35},
+  "design_space": {
+    "conical":         {"area_ratio": {"min": 10, "max": 60, "n": 6}, "half_angle_deg": [15]},
+    "rao_bell":        {"area_ratio": {"min": 10, "max": 60, "n": 6}, "length_fraction": [0.8]},
+    "truncated_ideal": {"area_ratio": {"min": 10, "max": 40, "n": 4}, "design_area_ratio_factor": [1.3]},
+    "dual_bell":       {"base_area_ratio": [10, 15], "extension_area_ratio": [30, 45, 60]}
+  },
+  "cfd": {"finalists_per_topology": 1, "ambient_points": [0.0, 20.0], "mesh": "coarse", "flow_throughs": 1.5}
+}

@@ -1,0 +1,30 @@
+{
+  "name": "custom_propellant_ethanol_lox",
+  "description": "Custom fuel plus mode (b) with a prescribed altitude law. The fuel is a 75/25 ethanol/water blend (as on the V-2 and Redstone), defined by element counts and heat of formation per 100 g of blend instead of a library name. Altitude is a function of time (constant 25 m/s^2 climb), and ambient pressure is std_p(h) along it.",
+  "propellants": {
+    "fuel": {
+      "name": "ethanol75",
+      "formula": {"C": 3.256, "H": 12.544, "O": 3.016},
+      "hf_J_per_mol": -848500
+    },
+    "oxidizer": "LOX",
+    "of_ratio": 1.3
+  },
+  "chamber": {"pressure_Pa": 1.5e6, "contraction_ratio": 3.0, "L_star_m": 2.0},
+  "sizing": {"thrust_N": 250000, "at_altitude_m": 0},
+  "ambient": {
+    "mode": "function",
+    "altitude_m": "0.5*25*t**2",
+    "pressure_Pa": "std_p(h)",
+    "burn_time_s": 65,
+    "time_steps": 130
+  },
+  "objective": "average_isp",
+  "constraints": {"max_exit_diameter_m": 0.9, "max_length_m": 1.0},
+  "design_space": {
+    "conical":   {"area_ratio": {"min": 3, "max": 12, "n": 10}, "half_angle_deg": [10, 15, 20]},
+    "rao_bell":  {"area_ratio": {"min": 3, "max": 12, "n": 10}, "length_fraction": [0.6, 0.8]},
+    "aerospike": {"area_ratio": {"min": 3, "max": 12, "n": 10}, "truncation_fraction": [0.2, 0.3]}
+  },
+  "cfd": {"finalists_per_topology": 1, "ambient_points": "endpoints", "mesh": "coarse", "flow_throughs": 1.5}
+}

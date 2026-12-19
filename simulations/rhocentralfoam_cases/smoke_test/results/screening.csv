@@ -1,0 +1,3 @@
+rank,id,topology,feasible,score[average_isp],isp_avg_s,isp_min_s,isp_max_s,thrust_avg_N,Rt_m,eps,length_m,exit_diameter_m,violations
+1,rao_bell_e6_lf0.8,rao_bell,True,267.4,267.41,267.41,267.41,16929.9,0.03000,6.000,0.1310,0.1470,""
+2,rao_bell_e8_lf0.8,rao_bell,True,265.4,265.36,265.36,265.36,16799.9,0.03000,8.000,0.1650,0.1697,""

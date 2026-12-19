@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# bulky OpenFOAM solution data (regenerate with ./allrun.sh)
+simulations/**/case/processor*/
+simulations/**/case/0/
+simulations/**/case/[1-9]*/
+simulations/**/case/0.[0-9]*/
+simulations/**/case/constant/polyMesh/
+simulations/**/screenshots/frames/

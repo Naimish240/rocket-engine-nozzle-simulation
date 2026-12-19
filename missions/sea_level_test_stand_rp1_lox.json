@@ -1,0 +1,18 @@
+{
+  "name": "sea_level_test_stand_rp1_lox",
+  "description": "Mode (a), constant ambient: a 50 kN RP-1/LOX engine fired horizontally on a sea-level test stand. Every topology is ranked by Isp at a single 101.325 kPa ambient state. Shows how badly large expansion ratios separate at sea level.",
+  "propellants": {"fuel": "RP-1", "oxidizer": "LOX", "of_ratio": 2.3},
+  "chamber": {"pressure_Pa": 7.0e6, "contraction_ratio": 3.5, "L_star_m": 1.0},
+  "sizing": {"thrust_N": 50000, "at_pressure_Pa": 101325},
+  "ambient": {"mode": "constant", "pressure_Pa": 101325, "temperature_K": 288.15},
+  "objective": "average_isp",
+  "constraints": {"max_exit_diameter_m": 0.4, "max_length_m": 0.6},
+  "design_space": {
+    "conical":         {"area_ratio": {"min": 4, "max": 20, "n": 9}, "half_angle_deg": [12, 15, 18]},
+    "rao_bell":        {"area_ratio": {"min": 4, "max": 20, "n": 9}, "length_fraction": [0.6, 0.8, 1.0]},
+    "truncated_ideal": {"area_ratio": {"min": 4, "max": 20, "n": 9}, "design_area_ratio_factor": [1.5, 2.0]},
+    "dual_bell":       {"base_area_ratio": [6, 8, 10], "extension_area_ratio": [14, 18, 22]},
+    "aerospike":       {"area_ratio": {"min": 4, "max": 20, "n": 9}, "truncation_fraction": [0.2, 0.3]}
+  },
+  "cfd": {"finalists_per_topology": 1, "mesh": "coarse", "flow_throughs": 1.5}
+}

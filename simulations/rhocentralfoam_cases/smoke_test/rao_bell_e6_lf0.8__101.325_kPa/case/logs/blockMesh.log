@@ -1,0 +1,107 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2112                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _6e1fca0e-20220610 OPENFOAM=2112 patch=220610 version=2112
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : Dec 18 2026
+Time   : 13:06:28
+Host   : 157072a80664
+PID    : 220
+I/O    : uncollated
+Case   : /case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+
+Creating topology patches - from boundary section
+
+Creating block mesh topology
+--> FOAM Warning : 
+    From Foam::polyMesh::polyMesh(const Foam::IOobject&, Foam::pointField&&, const cellShapeList&, const faceListList&, const wordList&, const Foam::PtrList<Foam::dictionary>&, const Foam::word&, const Foam::word&, bool)
+    in file meshes/polyMesh/polyMeshFromShapeMesh.C at line 920
+    Found 4 undefined faces in mesh; adding to default patch defaultFaces
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 4
+		Number of boundary faces : 22
+		Number of defined boundary faces : 22
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+
+Detected collapsed blocks - using merge points instead of merge topology
+
+Creating block offsets
+Creating merge list (geometric search)...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale (1 1 1)
+    Block 0 cell size :
+        i : 0.0055146118 .. 0.0055146118
+        j : 0.0059531855 .. 0.0020836149
+        k : 0 .. 0
+
+    Block 1 cell size :
+        i : 0.0039903457 .. 0.001396621
+        j : 0.0059531855 .. 0.0020836149
+        k : 0 .. 0
+
+    Block 2 cell size :
+        i : 0.0026618337 .. 0.0066545842
+        j : 0.0034370732 .. 0.0012029756
+        k : 0 .. 0
+
+    Block 3 cell size :
+        i : 0.006239839 .. 0.031868293
+        j : 0.0084190756 .. 0.0029466765
+        k : 0 .. 0
+
+    Block 4 cell size :
+        i : 0.006239839 .. 0.031868293
+        j : 0.0026244484 .. 0.045244441
+        k : 0.0064107145 .. 0.0064107145
+
+
+There are no merge patch pairs
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (-0.35484675 0 -0.016026786) (1.8946693 0.36707376 0.016026786)
+  nPoints: 10674
+  nCells: 5194
+  nFaces: 20809
+  nInternalFaces: 10136
+----------------
+Patches
+----------------
+  patch 0 (start: 10136 size: 5194) name: back
+  patch 1 (start: 15330 size: 5194) name: front
+  patch 2 (start: 20524 size: 14) name: inlet
+  patch 3 (start: 20538 size: 107) name: nozzle
+  patch 4 (start: 20645 size: 19) name: entrain
+  patch 5 (start: 20664 size: 112) name: outlet_r
+  patch 6 (start: 20776 size: 33) name: outlet
+  patch 7 (start: 20809 size: 0) name: defaultFaces
+
+End
+

@@ -1,0 +1,14 @@
+{
+  "case": "rao_bell_e6_lf0.8__101.325_kPa",
+  "design_id": "rao_bell_e6_lf0.8",
+  "topology": "rao_bell",
+  "ambient_Pa": 101325.0,
+  "thrust_N": 22196.880766860446,
+  "mdot_kg_s": 12.938519818162755,
+  "isp_cfd_s": 174.9390155412662,
+  "isp_1d_s": 267.4087856362561,
+  "isp_ratio_cfd_1d": 0.6542007029612996,
+  "thrust_unsteadiness": 0.1494886237618702,
+  "sim_time_s": 0.0006,
+  "outlet_mdot_kg_s": 3.426212244490579e-11
+}

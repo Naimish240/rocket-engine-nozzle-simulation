@@ -1,0 +1,106 @@
+{
+  "mission": "smoke_test",
+  "objective": "average_isp",
+  "ambient_mode": "constant",
+  "chamber": {
+    "T_K": 3549.962304573695,
+    "p_Pa": 4000000.0,
+    "molar_mass": 22.623385749685575,
+    "composition": {
+      "CO": 0.3499331705211393,
+      "CO2": 0.12637866281866117,
+      "COOH": 1.2183425611893244e-05,
+      "H": 0.03402903907978454,
+      "HCO": 2.2426172312831675e-05,
+      "HO2": 4.704263876366704e-05,
+      "H2": 0.10485781083717158,
+      "H2O": 0.31639339380425907,
+      "O": 0.009147924655558266,
+      "OH": 0.048579868765502694,
+      "O2": 0.010598477281234933
+    },
+    "c_star": 1751.8390527065314,
+    "gamma_eff": 1.2415523938953683,
+    "janaf_fit_error": 9.216776567331287e-10
+  },
+  "designs": [
+    {
+      "topology": "rao_bell",
+      "params": {
+        "area_ratio": 6.0,
+        "length_fraction": 0.8
+      },
+      "Rt": 0.03,
+      "eps": 6.0,
+      "length_m": 0.13103665486068358,
+      "exit_diameter_m": 0.14696938456699066,
+      "mdot": 6.4559204428341195,
+      "points": [
+        {
+          "label": "101.325 kPa",
+          "t": null,
+          "h": null,
+          "v": null,
+          "pa": 101325.0,
+          "Ta": 288.15,
+          "weight": 1.0,
+          "cf": 1.4969322459208172,
+          "isp": 267.4087856362555,
+          "thrust": 16929.90484814343,
+          "mode": "attached"
+        }
+      ],
+      "isp_avg": 267.4087856362555,
+      "thrust_avg": 16929.90484814343,
+      "mission": {},
+      "score": 267.4087856362555,
+      "feasible": true,
+      "violations": [],
+      "meta": {
+        "theta_n_deg": 23.78910321750138,
+        "theta_e_deg": 10.10544839124931
+      },
+      "id": "rao_bell_e6_lf0.8",
+      "rank_1d": 1
+    },
+    {
+      "topology": "rao_bell",
+      "params": {
+        "area_ratio": 8.0,
+        "length_fraction": 0.8
+      },
+      "Rt": 0.03,
+      "eps": 8.0,
+      "length_m": 0.16497778035763788,
+      "exit_diameter_m": 0.16970562748477142,
+      "mdot": 6.4559204428341195,
+      "points": [
+        {
+          "label": "101.325 kPa",
+          "t": null,
+          "h": null,
+          "v": null,
+          "pa": 101325.0,
+          "Ta": 288.15,
+          "weight": 1.0,
+          "cf": 1.4854392101184746,
+          "isp": 265.3556942184219,
+          "thrust": 16799.92167550473,
+          "mode": "attached"
+        }
+      ],
+      "isp_avg": 265.3556942184219,
+      "thrust_avg": 16799.92167550473,
+      "mission": {},
+      "score": 265.3556942184219,
+      "feasible": true,
+      "violations": [],
+      "meta": {
+        "theta_n_deg": 25.03421571533791,
+        "theta_e_deg": 9.482892142331044
+      },
+      "id": "rao_bell_e8_lf0.8",
+      "rank_1d": 2
+    }
+  ]
+}

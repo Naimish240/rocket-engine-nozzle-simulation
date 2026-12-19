@@ -1,0 +1,92 @@
+{
+  "name": "methalox_booster_ascent",
+  "description": "Mode (b), ambient pressure as a function: a 9-engine LCH4/LOX booster. Ambient pressure is std_p(h), where h comes from a 1-DOF vertical ascent (with drag) that is re-integrated for every nozzle candidate. The objective is burnout velocity, so a nozzle that gives up sea-level thrust for vacuum Isp is scored by what it does for the whole vehicle.",
+  "propellants": {
+    "fuel": "LCH4",
+    "oxidizer": "LOX",
+    "of_ratio": 3.6
+  },
+  "chamber": {
+    "pressure_Pa": 10000000.0,
+    "contraction_ratio": 3.0,
+    "L_star_m": 1.0
+  },
+  "sizing": {
+    "thrust_N": 850000,
+    "at_altitude_m": 0
+  },
+  "ambient": {
+    "mode": "function",
+    "pressure_Pa": "std_p(h)",
+    "temperature_K": "std_T(h)",
+    "time_steps": 160,
+    "vehicle": {
+      "initial_mass_kg": 560000,
+      "engines": 9,
+      "drag_coefficient": 0.35,
+      "reference_area_m2": 10.5,
+      "propellant_mass_kg": 410000
+    }
+  },
+  "objective": "burnout_velocity",
+  "constraints": {
+    "max_exit_diameter_m": 1.35,
+    "max_length_m": 2.2
+  },
+  "design_space": {
+    "conical": {
+      "area_ratio": {
+        "min": 10,
+        "max": 40,
+        "n": 7
+      },
+      "half_angle_deg": [
+        15
+      ]
+    },
+    "rao_bell": {
+      "area_ratio": {
+        "min": 10,
+        "max": 40,
+        "n": 7
+      },
+      "length_fraction": [
+        0.7,
+        0.8,
+        0.9
+      ]
+    },
+    "dual_bell": {
+      "base_area_ratio": [
+        10,
+        14,
+        18
+      ],
+      "extension_area_ratio": [
+        25,
+        30,
+        40
+      ]
+    },
+    "aerospike": {
+      "area_ratio": {
+        "min": 10,
+        "max": 40,
+        "n": 7
+      },
+      "truncation_fraction": [
+        0.2,
+        0.3
+      ]
+    }
+  },
+  "cfd": {
+    "finalists_per_topology": 1,
+    "ambient_points": [
+      0,
+      160
+    ],
+    "mesh": "coarse",
+    "flow_throughs": 1.5
+  }
+}
