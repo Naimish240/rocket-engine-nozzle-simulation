@@ -1,6 +1,6 @@
 {
   "name": "rd107_soyuz_first_stage",
-  "description": "Example: one RD-107 thrust chamber on a Soyuz-like first stage (RP-1/LOX, O/F 2.51, 5.85 MPa, as in Shornikov 2021). Ambient pressure follows the US-76 atmosphere along a 1-DOF vertical ascent that is integrated for every candidate nozzle, so a nozzle with more sea-level thrust climbs faster and sees lower pressure sooner.",
+  "description": "Example: one RD-107 thrust chamber on a Soyuz-like first stage (RP-1/LOX, O/F 2.51, 5.85 MPa). Ambient pressure follows the US-76 atmosphere along a 1-DOF vertical ascent that is integrated for every candidate nozzle, so a nozzle with more sea-level thrust climbs faster and sees lower pressure sooner.",
   "propellants": {
     "fuel": "RP-1",
     "oxidizer": "LOX",

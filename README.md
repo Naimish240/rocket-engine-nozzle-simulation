@@ -16,7 +16,7 @@ A mission is described in a JSON file:
 - the nozzle design space to search
 
 The tool then does the following:
-1. Computes the **chamber equilibrium** with Cantera and the NASA Glenn thermodynamic database, then fits **OpenFOAM `janaf` heat-capacity polynomials** and **Sutherland viscosity** for the frozen combustion products. This avoids the classic mistake of using cp ≈ 1030 J/kg K for the exhaust; see the reference article below.
+1. Computes the **chamber equilibrium** with Cantera and the NASA Glenn thermodynamic database, then fits **OpenFOAM `janaf` heat-capacity polynomials** and **Sutherland viscosity** for the frozen combustion products. This avoids the classic mistake of using cp ≈ 1030 J/kg K for the exhaust.
 2. Generates wall contours for five nozzle **topologies**: conical, Rao thrust-optimised bell, truncated ideal contour (from a method-of-characteristics solver), dual bell, and truncated annular aerospike. A sixth, **`custom`**, takes your own wall contour (a CSV or inline points, in throat radii), so you can design a nozzle yourself and put it through the same 1D + CFD pipeline.
 3. **Screens** every design with a quasi-1D model that uses the same gas, over the mission's ambient-pressure history, including flow separation, dual-bell mode switching and aerospike altitude compensation.
 4. Writes a complete 5° axisymmetric-wedge **rhoCentralFoam** case (k-ε RAS) for the finalists of each topology, runs it in the official OpenFOAM Docker image, and extracts thrust, mass flow and Isp from the wall forces.
@@ -229,7 +229,7 @@ All inputs live in one JSON file. Annotated reference:
 | `smoke_test.json` | constant | pipeline check: one small Rao bell, coarse mesh, 0.6 ms |
 | `sea_level_test_stand_rp1_lox.json` | (a) constant 101.3 kPa | 50 kN RP-1/LOX on a test stand; separation limits the expansion ratio |
 | `upper_stage_lh2_lox_vacuum.json` | (a) constant ~vacuum | RL10-class LH2/LOX; bells vs. cones under an interstage envelope |
-| `rd107_soyuz_first_stage.json` | (b) `std_p(h)` + vehicle ascent | RD-107 chamber (the reference article) on a Soyuz-like first stage |
+| `rd107_soyuz_first_stage.json` | (b) `std_p(h)` + vehicle ascent | RD-107 chamber on a Soyuz-like first stage |
 | `methalox_booster_ascent.json` | (b) `std_p(h)` + vehicle ascent | 9-engine LCH4/LOX booster ranked by **burnout velocity** |
 | `altitude_test_cell_hypergolic.json` | (b) `1500 + 0.02*F + …exp(-t/1.5)` | UDMH/N2O4 in a pumped-down test cell whose back-pressure depends on **thrust** |
 | `custom_propellant_ethanol_lox.json` | (b) prescribed `altitude_m(t)` | **custom fuel** (75 % ethanol/water, V-2 style) defined by elements + ΔHf |
@@ -309,7 +309,7 @@ This project makes use of the following software:
 
 ## **Limitations**
 
-* Frozen chemistry: the composition is fixed at its chamber value, as in the reference article. Shifting equilibrium would raise Isp slightly; recombination after the throat is the main source of the article's ~10 % exit-velocity overestimate.
+* Frozen chemistry: the composition is fixed at its chamber value. Shifting equilibrium would raise Isp slightly, as recombination after the throat is not modelled.
 * The ambient gas is modelled as combustion products (single-species solver), not air.
 * Coarse 2D RANS with wall functions is meant for *ranking* topologies. Use `"mesh": "fine"` and a longer `end_time_s` for absolute numbers.
 * The CFD far field cannot hold a true vacuum; `min_ambient_pressure_Pa` (default 1 kPa) floors it.

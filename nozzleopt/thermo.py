@@ -1,12 +1,12 @@
 """Combustion-product thermophysics.
 
-Pipeline (mirrors the approach in Shornikov's RD-107 study, automated):
+Pipeline:
 
 1. Chamber equilibrium: the propellant pair at a given O/F and chamber pressure is
    equilibrated with Cantera using the NASA Glenn species database (C/H/O/N gas
    species).  The chamber temperature is found from an enthalpy balance with the
    liquid propellant heats of formation (or taken from the mission file).
-2. The chamber composition is frozen (no reactions in the nozzle, as in the article)
+2. The chamber composition is frozen (no reactions in the nozzle)
    and its mixture cp(T), h(T), s(T) are fitted to OpenFOAM's ``janaf`` 7-coefficient
    form over 200-1000 K and 1000-6000 K.
 3. Mixture viscosity is fitted to a Sutherland law using GRI-3.0 transport data.
